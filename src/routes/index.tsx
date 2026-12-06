@@ -1,15 +1,6 @@
 import { useEffect, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import {
-  ArrowDown,
-  ArrowRight,
-  ArrowUpRight,
-  Dices,
-  FlaskConical,
-  ListMusic,
-  ShieldCheck,
-  Ticket,
-} from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight, Dices, ListMusic, Ticket } from "lucide-react";
 
 import { DiceFace } from "@/components/lab/dice-face";
 import { DiceLab } from "@/components/lab/dice-lab";
@@ -122,10 +113,7 @@ function Hero() {
       <div className="mx-auto max-w-7xl px-5 pb-16 pt-16 sm:px-8 sm:pb-20 sm:pt-24">
         <div className="grid items-center gap-14 lg:grid-cols-[1.08fr_0.92fr] lg:gap-16">
           <div>
-            <div className="inline-flex items-center gap-2 rounded-full border bg-card px-4 py-2 font-mono text-[11px] font-medium uppercase tracking-[0.16em] shadow-sm">
-              <FlaskConical className="size-4 text-coral" />A field guide to randomness
-            </div>
-            <h1 className="mt-7 max-w-4xl font-display text-[clamp(3.6rem,8vw,7.6rem)] font-semibold leading-[0.88] tracking-[-0.065em]">
+            <h1 className="max-w-4xl font-display text-[clamp(3.6rem,8vw,7.6rem)] font-semibold leading-[0.88] tracking-[-0.065em]">
               Chance leaves a{" "}
               <span className="relative inline-block text-cobalt">
                 fingerprint.
@@ -157,14 +145,6 @@ function Hero() {
               <Button asChild size="xl" variant="outline">
                 <a href="#method">How the test works</a>
               </Button>
-            </div>
-            <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold text-muted-foreground">
-              <span className="inline-flex items-center gap-2">
-                <ShieldCheck className="size-4 text-teal" />
-                Runs in your browser
-              </span>
-              <span>No sign-in</span>
-              <span>No uploads</span>
             </div>
           </div>
 

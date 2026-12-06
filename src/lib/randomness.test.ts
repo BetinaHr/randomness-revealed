@@ -34,6 +34,13 @@ describe("randomness demonstrations", () => {
     expect(result.pValue ?? 1).toBeLessThan(0.0001);
   });
 
+  it("calculates the chi-square upper tail for two entries", () => {
+    const result = chiSquareGoodnessOfFit([12, 4], [1, 1]);
+    expect(result.expected).toEqual([8, 8]);
+    expect(result.statistic).toBe(4);
+    expect(result.pValue).toBeCloseTo(0.0455002639, 9);
+  });
+
   it("does not manufacture a p-value before any outcomes are collected", () => {
     const result = chiSquareGoodnessOfFit([0, 0, 0, 0, 0, 0], [1, 1, 1, 1, 1, 1]);
     expect(result.pValue).toBeNull();

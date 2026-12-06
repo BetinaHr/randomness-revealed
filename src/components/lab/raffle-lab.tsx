@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { Check, RotateCcw, Ticket, Trophy, Users } from "lucide-react";
 
 import { SectionHeading } from "@/components/lab/section-heading";
+import { RaffleDistribution } from "@/components/lab/raffle-distribution";
 import { Button } from "@/components/ui/button";
 import { drawWithoutReplacement } from "@/lib/randomness";
 
@@ -54,8 +55,8 @@ export function RaffleLab() {
         <SectionHeading
           number="03"
           eyebrow="The raffle experiment"
-          title="One pool. Equal odds. No repeats."
-          description="Add one name per line, then draw a winner. Every remaining entry has the same chance, and each winner leaves the pool so nobody can be drawn twice."
+          title="Draw winners and test the odds."
+          description="Add one name per line. Draw unique winning entries with equal odds, or run repeated rounds to see how weighting changes the distribution."
           aside={
             <div className="inline-flex items-center gap-3 rounded-full border bg-card px-5 py-3 text-sm font-semibold shadow-sm">
               <Ticket className="size-5 text-coral" />
@@ -188,6 +189,7 @@ export function RaffleLab() {
             </div>
           </div>
         </div>
+        <RaffleDistribution key={JSON.stringify(names)} names={names} />
       </div>
     </section>
   );

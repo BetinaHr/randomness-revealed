@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Dices, Info, RotateCcw } from "lucide-react";
+import { Dices, Eye, Info, RotateCcw } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { DiceDistribution } from "@/components/lab/dice-distribution";
@@ -57,6 +57,7 @@ function getVerdict(sampleSize: number, pValue: number | null) {
 
 export function DiceLab() {
   const [state, setState] = useState<DiceState>(INITIAL_STATE);
+  const [isRevealed, setIsRevealed] = useState(false);
 
   const fairTest = useMemo(
     () => chiSquareGoodnessOfFit(state.fairCounts, UNIFORM_PROBABILITIES),
@@ -101,7 +102,7 @@ export function DiceLab() {
           number="01"
           eyebrow="The dice experiment"
           title="Two dice. One tells on itself."
-          description="Roll both dice together and watch six-face distributions grow. Die A is fair; Die B gives six extra weight. The dashed line marks what a uniform die would produce on average."
+          description="Roll both dice together and watch six-face distributions grow. One die is fair and the other is rigged. The dashed line marks what a uniform die would produce on average."
           aside={
             <div className="inline-flex items-center gap-3 rounded-full border bg-card px-5 py-3 text-sm font-semibold shadow-sm">
               <Dices className="size-5 text-coral" />
@@ -124,13 +125,28 @@ export function DiceLab() {
               <Button size="lg" onClick={() => runRolls(1)}>
                 <Dices /> Roll once
               </Button>
+              <Button
+                size="lg"
+                variant="outline"
+                aria-pressed={isRevealed}
+                onClick={() => setIsRevealed(!isRevealed)}
+              >
+                <Eye /> Reveal rigged die
+              </Button>
               <Button size="lg" variant="secondary" onClick={() => runRolls(100)}>
                 +100 rolls
               </Button>
               <Button size="lg" variant="secondary" onClick={() => runRolls(1000)}>
                 +1,000 rolls
               </Button>
-              <Button size="lg" variant="outline" onClick={() => setState(INITIAL_STATE)}>
+              <Button
+                size="lg"
+                variant="outline"
+                onClick={() => {
+                  setState(INITIAL_STATE);
+                  setIsRevealed(false);
+                }}
+              >
                 <RotateCcw /> Reset
               </Button>
             </div>
@@ -164,18 +180,22 @@ export function DiceLab() {
                   <div>
                     <div className="flex flex-wrap items-center gap-2.5">
                       <h3 className="font-display text-2xl font-semibold">{die.name}</h3>
-                      <span
-                        className={cn(
-                          "rounded-full px-3 py-1 font-mono text-[10px] font-medium uppercase tracking-wider",
-                          die.tone === "teal"
-                            ? "bg-teal-soft text-teal-foreground"
-                            : "bg-coral-soft text-coral-foreground",
-                        )}
-                      >
-                        {die.source}
-                      </span>
+                      {isRevealed && (
+                        <span
+                          className={cn(
+                            "rounded-full px-3 py-1 font-mono text-[10px] font-medium uppercase tracking-wider",
+                            die.tone === "teal"
+                              ? "bg-teal-soft text-teal-foreground"
+                              : "bg-coral-soft text-coral-foreground",
+                          )}
+                        >
+                          {die.source}
+                        </span>
+                      )}
                     </div>
-                    <p className="mt-2 text-sm text-muted-foreground">{die.description}</p>
+                    {isRevealed && (
+                      <p className="mt-2 text-sm text-muted-foreground">{die.description}</p>
+                    )}
                   </div>
                   <div key={`${die.name}-${state.rollKey}`} className="animate-result-in">
                     <DiceFace

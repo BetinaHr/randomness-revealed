@@ -124,17 +124,18 @@ function gammaQ(a: number, x: number): number {
     return Math.max(0, Math.min(1, 1 - sum * Math.exp(-x + a * Math.log(x) - logGamma(a))));
   }
 
+  const tiny = 1e-300;
   let b = x + 1 - a;
-  let c = 1 / Number.MIN_VALUE;
+  let c = 1 / tiny;
   let d = 1 / b;
   let h = d;
   for (let i = 1; i <= 200; i += 1) {
     const an = -i * (i - a);
     b += 2;
     d = an * d + b;
-    if (Math.abs(d) < Number.MIN_VALUE) d = Number.MIN_VALUE;
+    if (Math.abs(d) < tiny) d = tiny;
     c = b + an / c;
-    if (Math.abs(c) < Number.MIN_VALUE) c = Number.MIN_VALUE;
+    if (Math.abs(c) < tiny) c = tiny;
     d = 1 / d;
     const delta = d * c;
     h *= delta;

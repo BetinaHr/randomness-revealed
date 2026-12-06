@@ -25,7 +25,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Explore statistical randomness with fair and rigged dice, a weighted music playlist, and an equal-odds raffle. Live charts and chi-square tests included.",
+          "Explore statistical randomness with fair and rigged dice, a weighted music playlist, and fair and weighted raffle draws. Live charts and chi-square tests included.",
       },
       { property: "og:title", content: "RNG Testing — Interactive experiments in randomness" },
       {
@@ -249,7 +249,7 @@ function Hero() {
               id: "raffle",
               number: "03",
               title: "The raffle draw",
-              text: "Equal odds, with no repeat winners.",
+              text: "Draw unique winners or test weighted odds.",
               icon: Ticket,
               color: "bg-coral-soft",
             },

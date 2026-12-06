@@ -114,7 +114,7 @@ export function RaffleDistribution({ names }: { names: string[] }) {
               <span className="text-cobalt">●</span> Expected with equal odds
             </span>
           </p>
-          <ul className="mt-4 max-h-96 space-y-3 overflow-y-auto">
+          <ul className="mt-4 space-y-3">
             {names.map((name, index) => (
               <li key={index}>
                 <p className="break-words text-sm font-semibold">
